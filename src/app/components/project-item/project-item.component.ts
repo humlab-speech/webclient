@@ -8,6 +8,7 @@ import { SystemService } from 'src/app/services/system.service';
 import { environment } from 'src/environments/environment';
 import { NotifierService } from 'angular-notifier';
 import { UserService } from 'src/app/services/user.service';
+import { AUTO_TRANSCRIBE_ENABLED } from '../../models/Features';
 
 @Component({
   selector: 'app-project-item',
@@ -22,6 +23,7 @@ export class ProjectItemComponent implements OnInit {
   @Input() projectManager: ProjectManagerComponent;
 
   enabledApps = environment.ENABLED_APPLICATIONS;
+  autoTranscribeEnabled = AUTO_TRANSCRIBE_ENABLED;
 
   statusMsg:string = "";
   domain:string = window.location.hostname;
@@ -142,6 +144,9 @@ export class ProjectItemComponent implements OnInit {
   }
 
   transcribeDialog(project) {
+    if(!this.autoTranscribeEnabled) {
+      return;
+    }
     if(this.isArchived) {
       this.notifierService.notify('warning', 'This project is archived and locked.');
       return;

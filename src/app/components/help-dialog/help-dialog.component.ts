@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ModalService } from '../../services/modal.service';
 import ShepherdBase from 'shepherd.js';
 import { SystemService } from 'src/app/services/system.service';
+import { AUTO_TRANSCRIBE_ENABLED } from '../../models/Features';
 
 @Component({
   selector: 'app-help-dialog',
@@ -13,6 +14,7 @@ export class HelpDialogComponent implements OnInit {
   modalService: ModalService;
   systemService: SystemService;
   shepherd: any;
+  autoTranscribeEnabled = AUTO_TRANSCRIBE_ENABLED;
 
   constructor(modalService:ModalService, systemService: SystemService) {
     this.systemService = systemService;
