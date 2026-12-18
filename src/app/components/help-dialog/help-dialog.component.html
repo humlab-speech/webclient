@@ -41,7 +41,7 @@
               </div>
               <p>Manage your project’s workflow and resources:</p>
               <ul class="help-list">
-                <li><strong>Auto-transcribe</strong> — Assign audio files for automatic speech transcription via an AI model.</li>
+                <li *ngIf="autoTranscribeEnabled"><strong>Auto-transcribe</strong> — Assign audio files for automatic speech transcription via an AI model.</li>
                 <li><strong>Recording sessions</strong> — View and manage recording sessions. Each recording session corresponds to a recording event and contains its associated audio files. Recording sessions can be based on uploaded files, or recorded directly online in Visp.</li>
                 <li><strong>Assign annotation tasks</strong> — Choose which recording bundles each project member works on. Artic and Tratt show members only the bundles assigned to them, and members mark them done there.</li>
                 <li><strong>Members</strong> — Manage your project’s team members and their roles.</li>
